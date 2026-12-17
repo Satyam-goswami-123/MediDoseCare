@@ -34,14 +34,36 @@ function VitalCard({ icon, label, value, unit, color, status, statusColor, onCli
 }
 
 const VIBE_IMAGES = [
-  'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&q=80&w=800',
-  'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=800'
+  {
+    src: '/assets/vibe_family_care.jpg',
+    alt: 'Senior couple smiling with family caregiver at home',
+    objectPosition: 'center 42%'
+  },
+  {
+    src: '/assets/vibe_smart_meds.jpg',
+    alt: 'Organized daily pill box with glass of water in morning light',
+    objectPosition: 'center 55%'
+  },
+  {
+    src: '/assets/vibe_vitals_check.jpg',
+    alt: 'Checking pulse and oxygen levels comfortably at home',
+    objectPosition: 'center 50%'
+  },
+  {
+    src: '/assets/vibe_doctor_consult.jpg',
+    alt: 'Physician reviewing digital health records on tablet',
+    objectPosition: 'center 38%'
+  },
+  {
+    src: '/assets/vibe_morning_walk.jpg',
+    alt: 'Active senior couple enjoying a morning walk in the park',
+    objectPosition: 'center 36%'
+  },
+  {
+    src: '/assets/vibe_healthy_nutrition.jpg',
+    alt: 'Heart-healthy breakfast bowl with berries and herbal tea',
+    objectPosition: 'center 52%'
+  }
 ];
 
 export default function HomePage() {
@@ -110,7 +132,7 @@ export default function HomePage() {
       level: 'HIGH',
       color: '#EF4444',
       desc: 'Glucose rose 8%. Cut evening carbs.',
-      image: 'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&q=80&w=400'
+      image: '/assets/insight_blood_sugar.jpg'
     },
     {
       icon: <CheckCircle size={18} />,
@@ -118,7 +140,7 @@ export default function HomePage() {
       level: 'GOOD',
       color: '#22C55E',
       desc: 'Stable BP this week. Great progress!',
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=400'
+      image: '/assets/insight_bp_stable.jpg'
     },
     {
       icon: <Pill size={18} />,
@@ -126,7 +148,7 @@ export default function HomePage() {
       level: 'MED',
       color: '#F59E0B',
       desc: 'Missed 2 doses. Set 9 AM alarm.',
-      image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=400'
+      image: '/assets/insight_missed_doses.jpg'
     },
     {
       icon: <Footprints size={18} />,
@@ -134,7 +156,8 @@ export default function HomePage() {
       level: 'TIP',
       color: '#3B82F6',
       desc: '20-min walk lowers BP by 8 mmHg.',
-      image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&q=80&w=400'
+      image: '/assets/insight_morning_walk.jpg',
+      objectPosition: 'center 35%'
     },
     {
       icon: <Droplets size={18} />,
@@ -142,7 +165,7 @@ export default function HomePage() {
       level: 'TIP',
       color: '#14B8A6',
       desc: 'Drink 8 glasses of water daily.',
-      image: 'https://th.bing.com/th/id/OIP.hE4B4Uoh2ilC--IAMsnnggHaEK?w=310&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3'
+      image: '/assets/insight_hydration.jpg'
     }
   ];
 
@@ -202,20 +225,25 @@ export default function HomePage() {
           </div>
           {/* Positive Vibes Auto Slider */}
           <div className="vibe-slider" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} style={{ cursor: 'grab' }}>
-            {VIBE_IMAGES.map((src, i) => (
+            {VIBE_IMAGES.map((slide, i) => (
               <img
-                key={i}
-                src={src}
-                alt="Positive Vibe"
+                key={slide.src}
+                src={slide.src}
+                alt={slide.alt}
                 style={{
-                  position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover',
+                  position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+                  objectFit: 'cover', objectPosition: slide.objectPosition,
                   opacity: i === currentSlide ? 1 : 0, transition: 'opacity 0.8s ease-in-out'
                 }}
               />
             ))}
-            <div style={{ position: 'absolute', bottom: 12, width: '100%', display: 'flex', justifyContent: 'center', gap: 6 }}>
+            <div style={{
+              position: 'absolute', inset: 0, pointerEvents: 'none',
+              background: 'linear-gradient(180deg, transparent 62%, rgba(0,0,0,0.38) 100%)'
+            }} />
+            <div style={{ position: 'absolute', bottom: 12, width: '100%', display: 'flex', justifyContent: 'center', gap: 6, zIndex: 1 }}>
               {VIBE_IMAGES.map((_, i) => (
-                <div key={i} style={{ width: i === currentSlide ? 20 : 6, height: 6, borderRadius: 3, background: i === currentSlide ? '#fff' : 'rgba(255,255,255,0.5)', transition: 'all 0.4s ease' }} />
+                <div key={i} onClick={() => setCurrentSlide(i)} style={{ width: i === currentSlide ? 20 : 6, height: 6, borderRadius: 3, background: i === currentSlide ? '#fff' : 'rgba(255,255,255,0.55)', transition: 'all 0.4s ease', cursor: 'pointer' }} />
               ))}
             </div>
           </div>
@@ -308,7 +336,17 @@ export default function HomePage() {
                   cursor: 'grab'
                 }}>
                   {/* Background Image with Overlay */}
-                  <img src={insight.image} alt={insight.title} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img
+                    src={insight.image}
+                    alt={insight.title}
+                    style={{
+                      position: 'absolute',
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: insight.objectPosition || 'center'
+                    }}
+                  />
                   <div style={{
                     position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
                     background: `linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 100%)`,

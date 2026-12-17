@@ -1,0 +1,8 @@
+{
+  "command": "node index.js",
+  "stack": "node20",
+  "env_variables": {
+    "NODE_ENV": "production"
+  },
+  "memory": 256
+}

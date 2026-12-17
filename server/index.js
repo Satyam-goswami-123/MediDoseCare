@@ -12,9 +12,12 @@ const sosRoutes = require('./routes/sos.routes');
 const userRoutes = require('./routes/users.routes');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.X_ZOHO_CATALYST_LISTEN_PORT || process.env.PORT || 5000;
 
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);

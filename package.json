@@ -3,7 +3,8 @@
     "dev": "npm run dev --prefix client",
     "build": "npm install --prefix client && npm run build --prefix client",
     "preview": "npm run preview --prefix client",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "zip:backend": "powershell -ExecutionPolicy Bypass -File ./scripts/create_catalyst_zip.ps1"
   },
   "dependencies": {
     "firebase": "^12.12.0",
